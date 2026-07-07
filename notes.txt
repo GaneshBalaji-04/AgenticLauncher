@@ -1,0 +1,11 @@
+First point is, We need an application called SDK to run the models locally in Mobile. 
+
+The point is, It acts as interface between the agents, models etc. and the hardware. 
+
+Each device has different Vendor, as each device has different chipset. So, if we want to create an agentic launcher, we have to use the common device runtime such as LiteRT or ONNX Runtime. 
+
+Here, Both solve the problem of running AI models in edge devices. LiteRT is made by Google, ONNX is created by Microsoft. 
+
+Even with microcontrollers, We can use these runtimes to run the inference. 
+
+In LiteRT, the NNAPI Delegate is a component that enables LiteRT to offload supported portions of a neural network to Android's Neural Networks API (NNAPI). NNAPI communicates with the device's vendor-provided driver, which executes those portions on available hardware accelerators such as an NPU, GPU, or DSP. Any operations that cannot be accelerated are executed by LiteRT on the CPU.
