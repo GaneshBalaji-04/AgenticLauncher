@@ -9,3 +9,10 @@ Here, Both solve the problem of running AI models in edge devices. LiteRT is mad
 Even with microcontrollers, We can use these runtimes to run the inference. 
 
 In LiteRT, the NNAPI Delegate is a component that enables LiteRT to offload supported portions of a neural network to Android's Neural Networks API (NNAPI). NNAPI communicates with the device's vendor-provided driver, which executes those portions on available hardware accelerators such as an NPU, GPU, or DSP. Any operations that cannot be accelerated are executed by LiteRT on the CPU.
+
+Plan what I have currently:
+Let there be two modes - one is UI mode, where, the users can use that to use the mobiles in a normal way, like, what we use right now, along with ai support on clearing doubts. Other mode is agentic mode, where, there would be no app icons, just user conversing with agent, with agentic capabilities. 
+
+But, when researched, it will be increasing friction for the user. So, the best model of working could be, agents running, plus the apps are directly present in the menu, when the user wants to focus on apps. But, the agent must learn the context about the usage of apps by the user. That patterns help it to customize it more. 
+
+Users should be capable enough to run it even with mobile data turned off, as it will increase the trust. Plus, we have to provide the launcher settings, where, if the user want frontier model and has API key, the user should be capable enough to try whatever they want, on their own. We should create the pathway for them..
