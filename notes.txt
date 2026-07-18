@@ -25,12 +25,125 @@ One insight I got is, We have to use the Android Accessibility API to get a tree
 
 We are going to use the memory to hold both the short term and long term context, so that, the model can clearly have the context about the user.
 
-Another point to be noted is, if the app hides some of the UI features with the reason security, we have to clearly do some things to just bypass that to get the actual feature to be executed. But, we avoid processes associated with transactions, so that, even if the model wants to misbehave, the agent is well hardened to avoid those type of malicious work.
+Another point to be noted is, if the app hides some of the UI features with the reason security, we have to clearly do some things to just bypass that to get the actual feature to be executed. But, we avoid processes associated with transactions, so that, even if the model wants to misbehave, the agent is well hardened to avoid those type of malicious work. Here bypass is not the exact "bypass". As this is my personal notes, it is not associated with the illegal security activities.
 
 Even though the agent performs everything here, the user wants to be in the control here.
 
 Some tools what I thought is, 
 1. app_search
-2. enter_app
-3. understand_ui
-4. click (along with coordinates of the screen)
+2. launch_app
+3. close_app
+3. switch_app - Upto these tools - app management
+4. get_ui_tree()
+5. click(node_id)
+6. long_click(node_id)
+7. scroll(node_id, direction)
+8. drag_notification_center
+9. press_back()
+10. press_home()
+11. press_recent()
+12. todo_actions()
+13. remember(key, value) # remember(event, action)
+14. recall(event)
+15. forget(event)
+16. requires_confirmation(action)
+17. web_search
+18. wait_for_ui_change()
+19. compare (activity specific tool) // We can remove this tool, as the LLM is capable of doing that.
+20. get_data(required_data, location, app_name)
+
+
+Currently, with the help of chatgpt, I got these tools. Now, lemme try defining some flows, with which, I could get some idea of tools. I'll add the tools in the above list when I get any idea.
+
+Flow 1:
+I want to order a Veg Pizza. 
+-> If I'm a new android user, I'll see what apps are present. (app_search)
+-> With the list of apps, I know what apps are related to food.
+-> If an app is completely new, I'll do a web search (If the mobile data is not turned on, else I'll confirm with the user) about the details of the app. (web_search)
+-> Then, I'll open the food related apps one by one to find the orders of veg pizza. (launch_app)
+-> Then, I'll check which app provides the pizza in lower price, as well as best rating in the best hotel (The agent should also check the memory whether there is anything bad felt by the user, then, it has to avoid that hotel with the user's permission). (switch_app)
+-> Then, I'll order it. (scroll, get_ui_tree, get_insights, switch_app, compare, click) (The agent can leave the paying flow alone to the user)
+-> Wait for the delivery.
+-> As soon as the delivery person comes, I'll say the otp (if present) and then get the order. (get_data (If I say OTP, then it would be too specific))
+
+-> If the user says the app, that's the first priority, but the offers from the other apps can also be suggested to the user, which can easily be overriden, if needed. 
+
+AI suggestion:
+
+User:
+Order me a Veg Pizza.
+
+↓
+
+recall("pizza preferences")
+
+↓
+
+app_search("food")
+
+↓
+
+launch_app()
+
+↓
+
+find pizza
+
+↓
+
+extract
+    - price
+    - offers
+    - delivery time
+    - rating
+
+↓
+
+switch_app()
+
+↓
+
+repeat
+
+↓
+
+compare_items()
+
+↓
+
+Ask the user
+
+"I found three good options."
+
+↓
+
+requires_confirmation(payment)
+
+↓
+
+User pays
+
+↓
+
+remember(
+    restaurant,
+    satisfaction
+)
+
+My takeaway:
+
+Instead of thinking UI oriented, If we start to think goal oriented, we can clearly separate the parts and easy to develop. 
+
+AI suggestion:
+
+One final observation: your architecture is naturally separating into three layers:
+
+Primitive tools (click, scroll, launch_app, get_ui_tree).
+Agent skills (find a product, compare options, extract prices, summarize a page).
+Planning (deciding which skills to invoke to achieve the user's goal).
+
+
+Your runtime should expose capabilities the LLM cannot perform by itself (interacting with Android, accessing memory, searching the web, etc.), while the LLM handles the reasoning over the information those capabilities return. I think that's a cleaner separation for the system you're designing.
+
+My takeaway:
+The runtime is what we need to build. It sits inbetween the agent and the Android accessbility API, which has the mapping of the exact node id with the node details. So, when the LLM says that it wants to use the specific node, the runtime, on behalf of agent, it will perform the work, like a process handle in OS.
