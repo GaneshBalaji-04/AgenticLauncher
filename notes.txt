@@ -147,3 +147,38 @@ Your runtime should expose capabilities the LLM cannot perform by itself (intera
 
 My takeaway:
 The runtime is what we need to build. It sits inbetween the agent and the Android accessbility API, which has the mapping of the exact node id with the node details. So, when the LLM says that it wants to use the specific node, the runtime, on behalf of agent, it will perform the work, like a process handle in OS.
+
+Another learning which I have seen and in a discussion. We can't get the whole accessibility XML tree in a single go. We have to make the agent get the tree again and again, for each and every state of the screen. In this, we have to keep screenshot also as a backup, as some nodes maybe hided.
+
+Also, if the app is related to finance or some banking app, we can clearly skip that, the agent can't work on that, as it is a most private, plus most secure apps, which, they may not like to be recorded. Also, there is a plan change. We are not going to bypass the security features to get every nodes, as, the trust on the app will be broken. The launcher will respect the boundary of the app. 
+
+For our launcher, the patterns of subagents and skills will be used, as, there is no parallel execution planned, mostly sequential and progressive disclosure. So, if needed, the routers will be introduced. 
+
+There is a file called SOUL.md which defines the tone of the agent. 
+
+here are the 8 sections that matter in SOUL.md (found in an X post):
+
+→ identity (a one-line statement of who, not what)
+→ core truths (imperative principles, each with a one-line unpacking)
+→ worldview (opinionated takes by domain, sharp enough to predict)
+→ voice (concrete rules for how the agent talks, not adjectives)
+→ expertise (primary domain, fluent tools, where it defers)
+→ boundaries (explicit "won't" lines, no soft language)
+→ memory policy (what persists, what stays private)
+→ pet peeves (phrases and tones the agent never produces)
+
+We can introduce the self evolving part of the hermes agent, plus the part of archiving the skills when it is not needed can also be incorporated from the hermes agent. 
+
+Instead of remembering the flow and doing the tasks, if we make the agent create skills for that, then the context would be managed easily. Also, the agent can be more creative with the skill written. We can define both a deterministic component plus an LLM suggester to find what type of skills can be present and what can be deleted.
+
+There has to be tools for creating the skills. 
+1. create
+2. edit
+3. rewrite
+4. delete (user confirmation (If the user is not confirm about that completely, then, they can be deleted, with a simple flow enough to create that skill again whenever needed in the long term memory))
+
+For deterministic point of nerfing the skill, after 45 days of not using the respective skill, that skill can enter into the archive folder. After 105 days, with user's permission, we can delete or have that in archive or revive the skill. 
+
+We have to separate the skill folders, Only the skills that are written by the agent has these rules. The skills that are written by us should not be touched. 
+
+If needed, if the user wants, then the specific skills can be hold up and avoided from this archive process.
