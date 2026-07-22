@@ -182,3 +182,15 @@ For deterministic point of nerfing the skill, after 45 days of not using the res
 We have to separate the skill folders, Only the skills that are written by the agent has these rules. The skills that are written by us should not be touched. 
 
 If needed, if the user wants, then the specific skills can be hold up and avoided from this archive process.
+
+AI suggestion:
+
+Treat the skills as software versions, with version numbers, frequency of the usage, etc. So, only number of days of inactivity alone won't work on archiving the agent written skill. Number of uses can also be considered. 
+
+Also, LLM can only write english sentences as skills, no helper scripts will be needed, as it is android.
+
+Also, the current plan is to create 5 agents - Planner, Executor, Verifier, Memory agent and Temporary skill creator(for executor).
+
+Everything is controlled by the orchestrator. Scheduler can also be included to schedule the promotion of working memory to short term, short term to long term and vice versa. 
+
+Currently, this is the plan. As soon as I can, I'll include the architectural diagram in this repo..
